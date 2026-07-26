@@ -108,11 +108,14 @@ export default function QuickScrape() {
                 </SelectContent>
               </Select>
             </div>
-            <Button type="submit" disabled={loading}>
+            <Button type="submit" disabled={loading} size="lg" className="h-9 px-5 font-semibold">
               {loading ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : null}
               {loading ? "Scraping..." : "Scrape Now"}
             </Button>
           </div>
+          <p className="mt-2 text-[10px] text-muted-foreground/50">
+            Paste a Facebook Group URL or select a saved group. Max posts limits how many recent posts to scan.
+          </p>
         </form>
 
         {result && (

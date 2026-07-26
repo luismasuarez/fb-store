@@ -19,9 +19,14 @@ export default function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2 px-4 py-2">
-          <Activity className="h-5 w-5 text-sidebar-primary" />
-          <span className="text-sm font-semibold tracking-tight">FB Store</span>
+        <div className="flex items-center gap-2.5 px-4 py-3">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-sidebar-primary/15">
+            <Activity className="h-4 w-4 text-sidebar-primary" />
+          </div>
+          <div>
+            <span className="text-sm font-semibold tracking-tight">FB Store</span>
+            <p className="text-[10px] text-sidebar-foreground/50">Workshop</p>
+          </div>
         </div>
       </SidebarHeader>
       <SidebarContent>

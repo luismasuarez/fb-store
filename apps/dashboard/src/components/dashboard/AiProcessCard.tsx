@@ -32,7 +32,7 @@ export default function AiProcessCard() {
   }
 
   return (
-    <Card>
+    <Card className="bg-muted/30 ring-0 shadow-none">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base font-heading">
           <Sparkles className="h-4 w-4 text-primary" />
@@ -40,11 +40,11 @@ export default function AiProcessCard() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="mb-3 text-xs text-muted-foreground">
+        <p className="mb-3 text-xs text-muted-foreground/70">
           Process pending raw posts through AI to create structured listings.
         </p>
         <div className="flex items-center gap-3">
-          <Button onClick={handleProcess} disabled={loading} size="sm">
+          <Button onClick={handleProcess} disabled={loading} variant="secondary" size="sm">
             {loading ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : null}
             {loading ? "Processing..." : "Process Pending"}
           </Button>

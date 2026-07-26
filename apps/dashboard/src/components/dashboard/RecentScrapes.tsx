@@ -52,10 +52,14 @@ export default function RecentScrapes() {
             ))}
           </div>
         ) : logs.length === 0 ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">No scrape activity yet.</p>
+          <div className="flex flex-col items-center gap-2 py-8">
+            <Clock className="h-8 w-8 text-muted-foreground/30" />
+            <p className="text-sm text-muted-foreground">No scrape activity yet.</p>
+            <p className="text-xs text-muted-foreground/50">Run your first scrape to see results here.</p>
+          </div>
         ) : (
           <div className="relative">
-            <div className="absolute left-[7px] top-2 h-[calc(100%-24px)] w-px bg-border" />
+            <div className="absolute left-[7px] top-2 h-[calc(100%-24px)] w-0.5 bg-gradient-to-b from-primary/30 via-primary/10 to-transparent" />
             <div className="space-y-0">
               {logs.slice(0, 8).map((l, i) => (
                 <div key={l.id} className="relative flex gap-3 pb-4 last:pb-0">
@@ -63,9 +67,9 @@ export default function RecentScrapes() {
                     {l.postsErrors > 0 ? (
                       <XCircle className="h-4 w-4 text-red-500" />
                     ) : l.postsNew > 0 ? (
-                      <CheckCircle className="h-4 w-4 text-emerald-500" />
+                      <CheckCircle className="h-4 w-4 text-primary" />
                     ) : (
-                      <div className="h-2 w-2 rounded-full bg-muted-foreground/40" />
+                      <div className="h-2 w-2 rounded-full bg-primary/30" />
                     )}
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -76,7 +80,7 @@ export default function RecentScrapes() {
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      <span className="text-emerald-500">{l.postsNew} new</span>
+                      <span className="text-primary font-medium">{l.postsNew} new</span>
                       <span className="mx-1">·</span>
                       {l.postsFound} found
                       <span className="mx-1">·</span>
