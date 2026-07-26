@@ -4,12 +4,11 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Loader2, RefreshCw, CheckCircle, AlertCircle } from "@/lib/icon"
-import { api, extractGroupId } from "@/lib/api"
+import { api } from "@/lib/api"
 import { toast } from "sonner"
 import type { Profile, Group } from "@/lib/types"
 
 export default function QuickScrape() {
-  const [url, setUrl] = useState("")
   const [groupId, setGroupId] = useState("")
   const [maxPosts, setMaxPosts] = useState(20)
   const [profile, setProfile] = useState("")
@@ -30,14 +29,12 @@ export default function QuickScrape() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!profile) { toast.error("Select an account"); return }
-
-    const effectiveGroupId = groupId || extractGroupId(url)
-    if (!effectiveGroupId) { toast.error("Enter a URL or select a saved group"); return }
+    if (!groupId) { toast.error("Select a group"); return }
 
     setLoading(true)
     setResult(null)
     try {
-      const data = await api.scrape.run({ groupId: effectiveGroupId, maxPosts, profile })
+      const data = await api.scrape.run({ groupId, maxPosts, profile })
       const m = data.metrics
       const msg = `Scraped ${m.postsNew} new posts from ${m.postsFound} found (${(m.durationMs / 1000).toFixed(1)}s)`
       setResult({ ok: true, message: msg })
@@ -62,27 +59,30 @@ export default function QuickScrape() {
       <CardContent>
         <form onSubmit={handleSubmit}>
           <div className="flex flex-wrap items-end gap-3">
-            <div className="min-w-0 flex-1 basis-64">
-              <div className="relative">
-                <Input
-                  id="url"
-                  placeholder="https://facebook.com/groups/... or select a saved group"
-                  value={url}
-                  onChange={(e) => { setUrl(e.target.value); setGroupId("") }}
-                  className="pr-9"
-                />
-                {groups.length > 0 && (
-                  <Select value={groupId} onValueChange={(v) => { setGroupId(v); setUrl("") }}>
-                    <SelectTrigger className="absolute right-0 top-0 h-full w-auto border-0 bg-transparent px-2 shadow-none hover:bg-accent/50 [&>svg]:h-3 [&>svg]:w-3">
-                      <SelectValue placeholder="" />
-                    </SelectTrigger>
-                    <SelectContent align="end">
-                      {groups.map((g) => (
-                        <SelectItem key={g.id} value={g.id} className="text-xs">{g.name}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                )}
+            <div className="flex min-w-0 basis-auto items-end gap-2">
+              <div className="flex-1">
+                <Select value={groupId} onValueChange={setGroupId}>
+                  <SelectTrigger>
+                    <SelectValue placeholder={groups.length > 0 ? "Select a group" : "No groups yet"} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {groups.map((g) => (
+                      <SelectItem key={g.id} value={g.id}>{g.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="w-40">
+                <Select value={profile} onValueChange={setProfile}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Account" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {profiles.map((p) => (
+                      <SelectItem key={p.name} value={p.name}>{p.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
             <div className="w-20">
@@ -96,26 +96,13 @@ export default function QuickScrape() {
                 placeholder="Posts"
               />
             </div>
-            <div className="w-36">
-              <Select value={profile} onValueChange={setProfile}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Account" />
-                </SelectTrigger>
-                <SelectContent>
-                  {profiles.map((p) => (
-                    <SelectItem key={p.name} value={p.name}>{p.name}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+          </div>
+          <div className="mt-3 flex justify-end">
             <Button type="submit" disabled={loading} size="lg" className="h-9 px-5 font-semibold">
               {loading ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : null}
               {loading ? "Scraping..." : "Scrape Now"}
             </Button>
           </div>
-          <p className="mt-2 text-[10px] text-muted-foreground/50">
-            Paste a Facebook Group URL or select a saved group. Max posts limits how many recent posts to scan.
-          </p>
         </form>
 
         {result && (
