@@ -18,7 +18,7 @@ function SectionHeader({ icon: Icon, title }: { icon: React.FC<{ className?: str
 export default function DashboardOverview() {
   return (
     <div className="space-y-10">
-      <section>
+      <section className="space-y-4">
         <SectionHeader icon={Activity} title="Workshop Pulse" />
         <StatsCards />
       </section>
@@ -31,7 +31,7 @@ export default function DashboardOverview() {
         </div>
       </section>
 
-      <section>
+      <section className="space-y-4">
         <SectionHeader icon={Clock} title="Recent Activity" />
         <RecentScrapes />
       </section>
