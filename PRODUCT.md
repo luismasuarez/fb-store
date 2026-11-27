@@ -8,65 +8,93 @@ web
 
 ## Users
 
-**Solo operator / freelancer** — one person running their own Facebook Marketplace business. They manage sourcing products from Facebook Groups, processing them, and publishing listings — all from a single dashboard. They need automation to replace manual copy-paste workflows.
+**Operador único / freelance** — una persona que compra y vende en grupos de Facebook en Cuba.
+Trabaja desde un navegador de escritorio, en español, y hoy copia publicaciones a mano.
+Necesita que el sistema le quite el trabajo repetitivo sin quitarle el control de lo que publica.
 
 ## Product Purpose
 
-FB Store is a full-platform management tool for Facebook Marketplace sellers. It enables a solo operator to source products from Facebook Groups at scale, process them through AI, schedule automated scraping, review and approve listings, and publish to Marketplace — all from one dashboard.
+FB Store convierte publicaciones dispersas de grupos de Facebook en un catálogo estructurado,
+revisable y listo para publicar a mano en Marketplace. Cubre el pipeline completo: sesión de
+Facebook, scrape de grupos, clasificación, extracción con IA, bandeja de revisión y edición,
+y preparación de la ficha para publicar.
 
 ## Positioning
 
-FB Store is not a scraper tool that happens to publish — it's a store management platform that sources from Groups. The meaningfully different mechanism is the end-to-end pipeline: browser-based scraping → AI enrichment → listing management → publishing. Competitors do one piece; FB Store connects all of them for a solo operator running a real business.
+No es un scraper con un catálogo encima: es una herramienta de operación para un vendedor.
+La diferencia no está en scrapear más rápido, sino en cerrar el ciclo entre lo que se publica
+en los grupos y lo que el operador decide vender, con estado visible en cada paso y revisión
+humana donde la IA no alcanza.
 
 ## Operating Context
 
-- The operator works from a browser dashboard (the Astro/React app)
-- Scraping runs via Playwright-automated browsers managed by the backend
-- Facebook accounts are managed as browser profiles (login sessions stored locally)
-- AI processing enriches raw scraped posts into structured listing data
-- The operator reviews, approves, or rejects listings before they go live
-- Scheduled scraping keeps inventory fresh without manual intervention
+- Una sola persona opera; no hay equipos ni permisos por rol en el horizonte.
+- El mercado es Cuba: precios en CUP/USD/MLC, ubicaciones y teléfonos cubanos.
+- La cuenta de Facebook es un perfil persistente de navegador que vive en el servidor.
+- El scrape corre contra grupos concretos, con un techo de publicaciones por corrida.
+- La IA clasifica y destila; el operador revisa, corrige y aprueba.
+- Publicar en Marketplace es manual; el sistema prepara la ficha y conserva el original.
+- El catálogo arranca por inmuebles y se abre a otras categorías sin tocar el pipeline.
 
 ## Capabilities and Constraints
 
-Confirmed:
-- Facebook Group scraping via Playwright browser automation
-- Multi-account management (browser profiles)
-- AI-powered post processing and classification
-- Listing review/approve/reject workflow
-- Scheduled automatic scraping
-- Activity logs and monitoring
-- PostgreSQL persistence via Prisma
-- API access via Hono REST API
+Confirme y vigente:
 
-Explicitly undecided:
-- Multi-user / team support scope
-- Specific Facebook Marketplace publishing mechanism
-- Pricing/licensing model
-- Mobile app or mobile-optimized experience
+- Perfil de Facebook con sesión persistente y verificación de estado.
+- Scrape de grupos con progreso en vivo y techo de publicaciones.
+- Clasificación por categoría con umbrales configurables por grupo.
+- Extracción de fichas de inmuebles con validación de esquema.
+- Bandeja de revisión con aprobar, rechazar, restaurar y editar.
+- Media fuera de la base de datos, servida por URL.
+- Jobs persistidos: sobreviven reinicios.
+- Un solo comando de desarrollo con TUI y URLs visibles.
+
+Restricciones:
+
+- Facebook no permite embeber `facebook.com` en un iframe.
+- La sesión caduca y hay que renovarla desde el servidor.
+- Publicar en volumen con una cuenta nueva dispara límites de Marketplace.
+- La automatización de acciones sociales está fuera de alcance por riesgo de ban.
+
+Explícitamente indeciso:
+
+- Mecanismo de navegador embebido (CDP vs noVNC) para captura por click.
+- Publicación automática en Marketplace.
+- Multi-mercado y multiusuario.
+- Empaquetado de despliegue (compose simple vs plataforma).
 
 ## Brand Commitments
 
-- Name: **FB Store**
-- No existing visual brand identity, logo, or design system beyond the shadcn/Tailwind defaults in the codebase
-- Spanish as default interface language (html lang="es")
+- Nombre: **FB Store**.
+- Interfaz en español neutro; el código y los identificadores en inglés.
+- Sistema de diseño propio, documentado en `DESIGN.md`: tipografía Outfit, paleta y componentes
+  shadcn/Radix/Tailwind. El shell visual actual se conserva tal cual.
+- Tono operativo: denso en información, sin adornos, con estados explícitos.
 
 ## Evidence on Hand
 
-- Full dashboard implementation at `apps/dashboard/` (Astro + React)
-- Backend API at `packages/scraper/` (Hono + Playwright + Prisma)
-- AI processor at `packages/ai-processor/`
-- Shared types at `packages/shared/`
-- No user testimonials, case studies, press, or assets
+- Shell y sistema de diseño funcionando: `apps/dashboard/` + `DESIGN.md`.
+- Motor de perfiles y sesión de Facebook: `packages/scraper/src/{browser.ts,services/}`.
+- Prompts, contratos y extractor de inmuebles: `packages/ai-processor/` + `packages/shared/src/ai/`.
+- Dominio documentado: `docs/DOMAIN.md`, `docs/AI.md`, `docs/PROFILE-ENGINE.md`.
+- Arquitectura objetivo: `docs/ARCHITECTURE.md`.
+- Datos reales de prueba en la base actual (grupos y listings) como referencia, no como fuente.
+- Sin usuarios externos, testimonios ni métricas de negocio todavía.
 
 ## Product Principles
 
-1. **One-person efficiency first** — every workflow assumes a solo operator. Minimize clicks, batch operations, and make the default path the fast path. Multi-user capabilities are future scope.
-2. **Pipeline transparency** — the operator must always know where each post is in the pipeline: scraped, processing, reviewed, approved, rejected, or published. Never a black box.
-3. **Fail gracefully with context** — scraping runs against a live, changing platform (Facebook). Errors are expected; surface them clearly with enough context for the operator to decide what to do, not just "something went wrong."
-4. **Offline-resilient automation** — scraping sessions can be long. The system should handle interruptions, resume intelligently, and never lose data.
-5. **Privacy-first by default** — account credentials, browser profiles, and scraped data are sensitive. Default to local storage, never phone home, and make data deletion straightforward.
+1. **Eficiencia de una sola persona** — cada flujo asume un operador; el camino por defecto es el
+   camino rápido. Nada de permisos, equipos ni aprobaciones múltiples.
+2. **Transparencia del pipeline** — siempre se sabe en qué paso está cada publicación: capturada,
+   clasificada, extraída, en revisión, aprobada o descartada.
+3. **Fallar con contexto** — Facebook cambia y la IA se equivoca. El error se muestra con lo
+   necesario para decidir; nunca se pierde una publicación por un fallo técnico.
+4. **Automatización resistente** — los trabajos largos sobreviven reinicios y se pueden reintentar.
+5. **Privacidad por defecto** — perfiles, cookies y datos scrapeados son sensibles; se guardan
+   localmente, no se envían a terceros y se pueden borrar.
 
 ## Accessibility & Inclusion
 
-No product-specific accessibility requirements established. The dashboard uses standard web accessibility patterns via shadcn/Radix UI primitives.
+Sin requisitos específicos más allá de los patrones estándar de shadcn/Radix. La interfaz es de
+escritorio; móvil queda fuera de alcance mientras el stream de navegador no sea usable en pantalla
+pequeña.
