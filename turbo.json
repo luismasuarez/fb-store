@@ -1,0 +1,24 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "tui",
+  "globalPassThroughEnv": [
+    "DATABASE_URL",
+    "PROFILE_DIR",
+    "MEDIA_DIR",
+    "CHROME_PATH",
+    "PORT",
+    "DASHBOARD_PORT",
+    "SCRAPER_API_KEY",
+    "AI_PROVIDER",
+    "AI_CLASSIFIER_MODEL",
+    "AI_EXTRACTOR_MODEL",
+    "OPENROUTER_API_KEY",
+    "SESSION_SECRET"
+  ],
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

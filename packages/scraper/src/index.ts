@@ -1,6 +1,6 @@
 import { config } from "dotenv";
 import { resolve } from "node:path";
-config({ path: resolve(process.env.INIT_CWD || process.cwd(), ".env") });
+config({ path: resolve(__dirname, "../../../.env") });
 import { getPrismaClient } from "./db";
 import { sanitizeFacebookText } from "./sanitize";
 import { createContext, getProfileBaseDir } from "./browser";

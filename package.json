@@ -3,7 +3,9 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "dev": "pnpm --filter @fb-store/scraper dev",
+    "dev": "bash -c 'set -a; [ -f .env ] && . ./.env; set +a; exec turbo dev'",
+    "dev:scraper": "pnpm --filter @fb-store/scraper dev",
+    "dev:dashboard": "pnpm --filter dashboard dev",
     "build": "pnpm --filter @fb-store/scraper build",
     "start": "pnpm --filter @fb-store/scraper start",
     "test": "pnpm --filter @fb-store/scraper test",
@@ -16,6 +18,7 @@
   "devDependencies": {
     "shadcn": "^4.13.1",
     "tsx": "^4.22.3",
+    "turbo": "^2.11.13",
     "typescript": "6.0.3"
   },
   "pnpm": {

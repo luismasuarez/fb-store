@@ -3,7 +3,7 @@ import { chromium, type BrowserContext } from "playwright";
 import path from "node:path";
 import { existsSync } from "node:fs";
 
-const PROJECT_ROOT = process.env.INIT_CWD || process.cwd();
+const PROJECT_ROOT = path.resolve(__dirname, "../../..");
 config({ path: path.resolve(PROJECT_ROOT, ".env") });
 
 export function detectChrome(): string | undefined {
